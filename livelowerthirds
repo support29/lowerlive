@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lower Third</title>
+<style>
+body { margin:0; background:transparent; font-family:Segoe UI,sans-serif; color:#fff; overflow:hidden; }
+.lowerthird { position:absolute; left:-800px; bottom:40px; background:rgba(0,0,0,0.6); padding:14px 30px; border-radius:10px; transition:left 0.9s ease; }
+.headline { font-size:32px; font-weight:700; }
+.subtitle { font-size:18px; color:#ccc; margin-top:4px; }
+</style>
+</head>
+<body>
+<div id="box" class="lowerthird">
+<div id="headline" class="headline">Loading...</div>
+<div id="subtitle" class="subtitle"></div>
+</div>
+<script>
+async function fetchData(){
+  try{
+    const r = await fetch('data.json?_=' + Date.now());
+    const j = await r.json();
+    const data = j.record ? j.record : j;
+    document.getElementById('headline').textContent = data.headline || '';
+    document.getElementById('subtitle').textContent = data.subtitle || '';
+  }catch(e){ console.error('fetch error', e); }
+}
+function show(){
+  const box = document.getElementById('box');
+  box.style.left = '60px'; 
+  setTimeout(()=> box.style.left = '-800px', 7000);
+}
+window.onload = () => { fetchData(); show(); setInterval(fetchData, 2000); };
+</script>
+</body>
+</html>
